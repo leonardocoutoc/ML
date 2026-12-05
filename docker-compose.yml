@@ -8,6 +8,7 @@ services:
       mysql_ml_app_db:
         condition: service_healthy
     working_dir: /opt/ml_app/ML
+    command: sh -c "cd /opt/ml_app/ && rm -rf ./ML && git clone https://github.com/leonardocoutoc/ML"
     command: sh start_ml_app.sh
     networks:
       - mysql-python-network
